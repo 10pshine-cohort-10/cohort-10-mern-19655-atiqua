@@ -33,26 +33,18 @@ export function AuthProvider({ children }: AuthProviderProps):ReactElement {
     };
   }, []);
   const loginUser = async (credentials: LoginInput): Promise<void> => {
-    try{
+   
     const response = await login(credentials);
     localStorage.setItem(TOKEN_KEY, response.token);
     setUser(response.user);
-  } catch(error){
-    localStorage.removeItem(TOKEN_KEY)
-    setUser(null)
-    throw error
-  }
+  
   };
   const signupUser = async (credentials: SignUpInput): Promise<void> => {
-    try{
+   
     const response = await signUp(credentials);
     localStorage.setItem(TOKEN_KEY, response.token);
     setUser(response.user);
-    } catch(error){
-      localStorage.removeItem(TOKEN_KEY)
-      setUser(null)
-      throw error
-    }
+    
   };
   const logout = (): void => {
     localStorage.removeItem(TOKEN_KEY);
