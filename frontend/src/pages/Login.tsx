@@ -95,7 +95,9 @@ const Login = (): ReactElement => {
           Don't have an account?
           <Link
             to="/signup"
-            className="font-medium text-indigo-600 hover:text-indigo-700"
+            tabIndex={submitting ? -1:undefined}
+            className={`font-medium text-indigo-600 hover:text-indigo-700 ${submitting ? "pointer-events-none opacity-50" :""}`}
+            aria-disabled={submitting}
           >
             Sign up
           </Link>
