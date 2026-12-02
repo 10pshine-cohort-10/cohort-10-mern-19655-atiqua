@@ -156,14 +156,16 @@ const Signup = (): ReactElement => {
         </form>
         <p className="mt-7 text-center text-sm text-stone-500">
           Already have an account?{" "}
-          <Link
-            to="/login"
-            tabIndex={submitting ? -1:undefined}
-            className={`font-medium text-indigo-600 hover:text-indigo-700 ${submitting ? "pointer-events-none opacity-50" :""}`}
-            aria-disabled={submitting}
+          {submitting ? (
+            <span className="font-medium text-indigo-600 opacity-50">Sign in</span>
+          ):(<Link
+            to="/login"            
+            className="font-medium text-indigo-600 hover:text-indigo-700"
+          
           >
             Sign in
-          </Link>
+          </Link>)}
+          
         </p>
       </div>
     </div>

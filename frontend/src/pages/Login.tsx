@@ -92,15 +92,17 @@ const Login = (): ReactElement => {
           </button>
         </form>
         <p className="mt-7 text-center text-sm text-stone-500">
-          Don't have an account?
-          <Link
+          Don't have an account?{" "}
+          {submitting? (
+            <span className="font-medium text-indigo-600 opacity-50">Sign Up</span>
+          ):( <Link
             to="/signup"
-            tabIndex={submitting ? -1:undefined}
-            className={`font-medium text-indigo-600 hover:text-indigo-700 ${submitting ? "pointer-events-none opacity-50" :""}`}
-            aria-disabled={submitting}
+            className="font-medium text-indigo-600 hover:text-indigo-700" 
+           
           >
             Sign up
-          </Link>
+          </Link>)}
+         
         </p>
       </div>
     </div>
