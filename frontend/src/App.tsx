@@ -5,6 +5,7 @@ import Signup from "./pages/Signup"
 import ProtectedRoute from "./components/ProtectedRoute"
 import Dashboard from "./pages/Dashboard"
 import Loader from "./components/Loader"
+import NoteEditor from "./pages/NoteEditor"
 
 function AppRoutes(){
   const {user, loading} = useAuth()
@@ -18,6 +19,8 @@ function AppRoutes(){
 
       <Route element={<ProtectedRoute/>}>
        <Route path="/dashboard" element={<Dashboard/>}/>
+       <Route path="/notes/new" element={<NoteEditor/>}/>
+       <Route path="/notes/:id/edit" element={<NoteEditor/>}/>
       </Route>
       <Route path="/" element={<Navigate to="/dashboard" replace/>} />
     </Routes>

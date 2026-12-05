@@ -77,10 +77,10 @@ const Dashboard = ():ReactElement => {
           </p>
         </div>
         <div className="flex items-center gap-3">
-         <button type="button" disabled className="cursor-not-allowed rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white opacity-70">
+         <button type="button" onClick={()=>navigate("/notes/new")} className="rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-indigo-700">
           + New Note
          </button>
-         <span className="text-xs text-stone-400">Coming soon</span>
+         
         </div>
        </div>
        {loading && <Loader/>}
@@ -102,7 +102,7 @@ const Dashboard = ():ReactElement => {
        {!loading && !error && notes.length > 0 && (
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
          {notes.map((note)=>(
-          <article key={note.id} className="rounded-xl border border-stone-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+          <article key={note.id} onClick={()=>navigate(`/notes/${note.id}/edit`)} className="cursor-pointer rounded-xl border border-stone-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
            <h3 className="truncate text-base font-semibold text-stone-900">
             {note.title}
            </h3>
