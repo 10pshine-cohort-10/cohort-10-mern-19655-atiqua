@@ -9,7 +9,7 @@
     "start": "node dist/server.js",
     "db:init": "tsx src/db/init.ts",
     "test": "mocha",
-    "test:coverage": "c8 --reporter=text --reporter=lcov mocha"
+    "test:coverage": "c8 mocha"
   },
   "keywords": [],
   "author": "",

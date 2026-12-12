@@ -16,7 +16,7 @@ const fakeNote = {
     created_at: new Date(),
     updated_at: new Date()
 }
-describe("Note servuce - addNote",()=>{
+describe("Note service - addNote",()=>{
     it("created and return note",async()=>{
         sinon.stub(pool,"query").resolves({
             rows:[fakeNote],
@@ -38,7 +38,7 @@ describe("Note Service - getNote",()=>{
         }as any)
         const res = await getNote(1,1)
     })
-    it("throws 404 when note does not belong to user",async()=>{
+    it("throw 404 when note does not belong to user",async()=>{
         sinon.stub(pool,"query").resolves({
             rows:[],
             rowCount:0
@@ -57,7 +57,7 @@ describe("Note Service - editNote",()=>{
         const updateNote ={
             ...fakeNote,
             title:"Update note",
-            content: "updtaed content"
+            content: "updated content"
         }
         sinon.stub(pool,"query").resolves({
             rows:[updateNote],
@@ -66,7 +66,7 @@ describe("Note Service - editNote",()=>{
         const res =await editNote(1,1,"Update Note","Updated content")
         expect(res).to.deep.equal(updateNote)
     })
-    it("throws 404 when udating a missing note",async()=>{
+    it("throw 404 when updating a missing note",async()=>{
         sinon.stub(pool,"query").resolves({
             rows:[],
             rowCount:0
@@ -96,7 +96,7 @@ describe("Note service - DelNote",()=>{
         }as any)
         try{
             await removeNote(99,1)
-            throw new Error("expected delete to fai")
+            throw new Error("expected delete to fail")
         }catch(err){
             expect(err).to.instanceOf(ApiError)
             expect((err as ApiError).statusCode).to.equal(404)
