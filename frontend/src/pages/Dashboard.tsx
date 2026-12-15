@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactElement } from "react"
 import type { Note } from "../types"
 import useAuth from "../context/useAuth"
-import { useNavigate } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 import { getNotes } from "../api/notes"
 import Loader from "../components/Loader"
 
@@ -102,7 +102,8 @@ const Dashboard = ():ReactElement => {
        {!loading && !error && notes.length > 0 && (
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
          {notes.map((note)=>(
-          <article key={note.id} onClick={()=>navigate(`/notes/${note.id}/edit`)} className="cursor-pointer rounded-xl border border-stone-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+          <Link key={note.id} to={`/notes/${note.id}/edit`} className="block rounded-xl border border-stone-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+            
            <h3 className="truncate text-base font-semibold text-stone-900">
             {note.title}
            </h3>
@@ -114,7 +115,7 @@ const Dashboard = ():ReactElement => {
               Updated {formatDate(note.updated_at)}
             </p>
            </div>
-          </article>
+          </Link>
          ))}
         </div>
        )}
