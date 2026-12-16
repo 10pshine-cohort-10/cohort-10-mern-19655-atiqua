@@ -187,6 +187,7 @@ const NoteEditor = (): ReactElement => {
                 placeholder="Enter note title"
                 maxLength={255}
                 required
+                disabled={submitting || deleting}
                 className="w-full rounded-lg border border-stone-300 px-4 py-3 text-sm text-stone-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
               />
             </div>
@@ -203,6 +204,7 @@ const NoteEditor = (): ReactElement => {
                 onChange={(e) => {setContent(e.target.value); setError("")}}
                 placeholder="Start writing..."
                 rows={10}
+                disabled={submitting || deleting}
                 className="w-full resize-y rounded-lg border border-stone-300 px-4 py-3 text-sm leading-6 text-stone-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
               ></textarea>
             </div>
