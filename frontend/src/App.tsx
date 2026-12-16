@@ -6,8 +6,9 @@ import ProtectedRoute from "./components/ProtectedRoute"
 import Dashboard from "./pages/Dashboard"
 import Loader from "./components/Loader"
 import NoteEditor from "./pages/NoteEditor"
+import type { ReactElement } from "react"
 
-function EditNoteRoute(){
+function EditNoteRoute():ReactElement{
   const {id} = useParams<{id: string}>()
   return <NoteEditor key={id} />
 }

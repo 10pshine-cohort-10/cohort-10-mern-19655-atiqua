@@ -77,9 +77,9 @@ const Dashboard = ():ReactElement => {
           </p>
         </div>
         <div className="flex items-center gap-3">
-         <button type="button" onClick={()=>navigate("/notes/new")} className="rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-indigo-700">
+         <Link to="/notes/new" className="rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-indigo-700">
           + New Note
-         </button>
+         </Link>
          
         </div>
        </div>
