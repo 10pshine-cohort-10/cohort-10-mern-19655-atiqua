@@ -9,7 +9,8 @@
     "start": "node dist/server.js",
     "db:init": "tsx src/db/init.ts",
     "test": "mocha",
-    "test:coverage": "c8 mocha"
+    "test:coverage": "c8 mocha",
+    "typecheck:test":"tsc -p tsconfig.test.json"
   },
   "keywords": [],
   "author": "",
