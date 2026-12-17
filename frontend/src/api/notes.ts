@@ -1,11 +1,15 @@
-import type { Note } from "../types";
+import type { Note, NoteInput } from "../types";
 import api from "./client";
 
-type NoteInput = Pick<Note, "title" | "content">
+
 export async function getNotes():Promise<Note[]> {
     const res = await api.get<Note[]>("/api/notes")
     return res.data
 }
+export async function getNote(id: number): Promise<Note> {
+    const res = await api.get<Note>(`/api/notes/${id}`)
+    return res.data
+    }
 export async function createNote(data:NoteInput):Promise<Note>{
     const res = await api.post<Note>("/api/notes/create",data)
     return res.data

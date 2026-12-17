@@ -23,6 +23,11 @@ export interface Note{
     updated_at: string;
 }
 
+export interface NoteInput{
+    title: string;
+    content: string;
+}
+
 export interface AuthResponse{
     user: User;
     token: string;    
