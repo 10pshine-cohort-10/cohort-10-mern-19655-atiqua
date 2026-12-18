@@ -1,5 +1,6 @@
 {
   "node-option": ["import=tsx"],
+  "require": ["test/setup-env.ts"],
   "spec": "test/**/*.test.ts",
   "timeout": 5000
 }
