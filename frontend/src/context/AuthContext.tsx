@@ -2,7 +2,7 @@ import {  useEffect, useState, type ReactElement, type ReactNode } from "react";
 import { getMe, login, signUp } from "../api/auth";
 import type { User, LoginInput, SignUpInput } from "../types";
 import { TOKEN_KEY } from "../api/client";
-import { AuthContext } from "./authContext";
+import { AuthContext } from "./auth-Context";
 
 
 interface AuthProviderProps {

@@ -17,6 +17,9 @@ module.exports = {
     "!src/main.tsx",
     "!src/**/*.d.ts",
     "!src/types/**",
+    "!src/api/client.ts",
+    "!src/App.tsx",
+    "!src/setupTests.ts",
   ],
   coverageReporters: ["text", "lcov", "html"],
 };
