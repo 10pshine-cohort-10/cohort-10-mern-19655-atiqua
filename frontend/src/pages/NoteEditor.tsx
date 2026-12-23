@@ -26,29 +26,31 @@ const NoteEditor = (): ReactElement => {
   const [error, setError] = useState("");
   const [loadError, setLoadError] = useState("");
 
-    const editor = useEditor({
+  const editor = useEditor({
     extensions: [StarterKit],
     content: "",
     autofocus: true,
-    onUpdate: ({editor}) => {      
+    onUpdate: ({ editor }) => {
       setContent(editor.getHTML());
       setError("");
     },
     editorProps: {
       attributes: {
+        id: "content",
+        "aria-labelledby": "content-label",
         class:
-        "min-h-48 px-4 py-3 text-sm text-stone-800 outline-none [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6"
-      }
-    }
-  })
+          "min-h-48 px-4 py-3 text-sm text-stone-800 outline-none [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6",
+      },
+    },
+  });
   useEffect(() => {
-  if (!editor) return;
+    if (!editor) return;
 
-  editor.setEditable(!(submitting || deleting));
-}, [editor, submitting, deleting]);
+    editor.setEditable(!(submitting || deleting), false);
+  }, [editor, submitting, deleting]);
 
   useEffect(() => {
-    if (!id) return
+    if (!id) return;
     let isMounted = true;
     const fetchNote = async (): Promise<void> => {
       setLoading(true);
@@ -61,7 +63,7 @@ const NoteEditor = (): ReactElement => {
 
           editor?.commands.setContent(note.content || "", {
             emitUpdate: false,
-          })
+          });
         }
       } catch (err) {
         if (isMounted) {
@@ -131,7 +133,6 @@ const NoteEditor = (): ReactElement => {
       setDeleting(false);
     }
   };
-
 
   if (loading) {
     return <Loader />;
@@ -213,7 +214,10 @@ const NoteEditor = (): ReactElement => {
                 id="title"
                 type="text"
                 value={title}
-                onChange={(e) => {setTitle(e.target.value); setError("")}}
+                onChange={(e) => {
+                  setTitle(e.target.value);
+                  setError("");
+                }}
                 placeholder="Enter note title"
                 maxLength={255}
                 required
@@ -223,14 +227,21 @@ const NoteEditor = (): ReactElement => {
             </div>
             <div>
               <label
+                id="content-label"
                 htmlFor="content"
                 className="mb-2 block text-sm font-medium text-stone-700"
               >
                 Content
               </label>
               <div className="rounded-lg border border-stone-300 bg-white transition focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-100">
-                <EditorToolbar editor={editor} disabled={submitting || deleting}/>
-                <EditorContent editor={editor} disabled={submitting || deleting}/>
+                <EditorToolbar
+                  editor={editor}
+                  disabled={submitting || deleting}
+                />
+                <EditorContent
+                  editor={editor}
+                  disabled={submitting || deleting}
+                />
               </div>
             </div>
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-stone-100 pt-5">
