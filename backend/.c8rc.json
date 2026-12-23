@@ -1,0 +1,12 @@
+{
+  "all": true,
+  "include": ["src/**/*.ts"],
+  "exclude": [
+  "src/app.ts",
+  "src/server.ts",
+  "src/config/db.ts",
+  "src/db/**",
+  "src/routes/**"
+],
+  "reporter": ["text", "lcov", "html"]
+}
