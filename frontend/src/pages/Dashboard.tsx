@@ -26,7 +26,7 @@ function getSafePreview(html:string): string{
   })
   const doc = new DOMParser().parseFromString(sanitized,"text/html")
   if(!doc.body.textContent?.trim()){
-    return "NO content"
+    return "No content"
   }
   return sanitized
 }
