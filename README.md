@@ -57,7 +57,7 @@ Make sure you have the following installed:
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/PinkPanther21/cohort-10-mern-19655-atiqua.git
+git clone https://github.com/10pshine-cohort-10/cohort-10-mern-19655-atiqua.git
 cd cohort-10-mern-19655-atiqua
 ```
 
