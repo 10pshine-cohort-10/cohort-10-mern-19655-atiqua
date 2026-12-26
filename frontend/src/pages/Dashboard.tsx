@@ -3,6 +3,7 @@ import type { Note } from "../types"
 import useAuth from "../context/useAuth"
 import { Link, useNavigate } from "react-router-dom"
 import { getNotes } from "../api/notes"
+import  DOMPurify  from "dompurify"
 import Loader from "../components/Loader"
 
 function formatDate(date:string): string{
@@ -16,6 +17,18 @@ function formatDate(date:string): string{
     month:"short",
     year:"numeric"
   })
+}
+
+function getSafePreview(html:string): string{
+  const sanitized = DOMPurify.sanitize(html,{
+    ALLOWED_TAGS: ["p","strong","em","ul","ol","li","br"],
+    ALLOWED_ATTR: [],
+  })
+  const doc = new DOMParser().parseFromString(sanitized,"text/html")
+  if(!doc.body.textContent?.trim()){
+    return "NO content"
+  }
+  return sanitized
 }
 
 const Dashboard = ():ReactElement => {
@@ -60,9 +73,14 @@ const Dashboard = ():ReactElement => {
         <h1 className="text-xl font-semibold tracking-tight text-stone-900">
         Notes  
         </h1>
-        <button onClick={handleLogout} className="rounded-lg px-4 py-2 text-sm font-medium text-stone-600 transition hover:bg-stone-100 hover:text-stone-900">
+        <div className="flex items-center gap-5">
+          <Link to="/profile" className="text-sm font-medium text-stone-600 transition hover:text-indigo-600">
+          Profile
+         </Link>
+        <button onClick={handleLogout} className="rounded-lg cursor-pointer px-4 py-2 text-sm font-medium text-stone-600 transition hover:bg-stone-100 hover:text-stone-900">
           Logout
-          </button> 
+        </button>           
+         </div>
        </div>
       </header>
 
@@ -70,7 +88,7 @@ const Dashboard = ():ReactElement => {
        <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <h2 className="text-2xl font-semibold tracking-tight text-stone-900">
-            Welcome Back {user?.name ? `, ${user.name}` : ""}
+            Welcome Back{user?.name ? `, ${user.name}` : ""}
           </h2>
           <p className="mt-2 text-sm text-stone-500">
             Keep your thoughts and ideas organized.
@@ -103,13 +121,14 @@ const Dashboard = ():ReactElement => {
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
          {notes.map((note)=>(
           <Link key={note.id} to={`/notes/${note.id}/edit`} className="block rounded-xl border border-stone-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
-            
            <h3 className="truncate text-base font-semibold text-stone-900">
             {note.title}
            </h3>
-           <p className="mt-3 line-clamp-3 whitespace-pre-wrap text-sm leading-6 text-stone-600">
-            {note.content || "No content"}
-           </p>
+           <div className="mt-3 line-clamp-3 text-sm leading-6 text-stone-600 [&_strong]:font-bold [&_em]:italic [&_ul]:list-disc [&_ol]:list-decimal [&_ul]:pl-5 [&_ol]:pl-5"
+            dangerouslySetInnerHTML ={{
+              __html: getSafePreview(note.content),
+              }}
+           />
            <div className="mt-5 border-t border-stone-100 pt-3 ">
             <p className="text-xs text-stone-400">
               Updated {formatDate(note.updated_at)}
