@@ -7,9 +7,11 @@ import {
 import { useNavigate, useParams } from "react-router-dom";
 import type { Note } from "../types";
 import { createNote, deleteNote, getNote, updateNote } from "../api/notes";
-
+import StarterKit from "@tiptap/starter-kit";
 import Loader from "../components/Loader";
 import { getErrorMessage } from "../utils/error";
+import { EditorContent, useEditor } from "@tiptap/react";
+import EditorToolbar from "../components/EditorToolbar";
 
 const NoteEditor = (): ReactElement => {
   const { id } = useParams<{ id: string }>();
@@ -23,8 +25,32 @@ const NoteEditor = (): ReactElement => {
   const [deleting, setDeleting] = useState(false);
   const [error, setError] = useState("");
   const [loadError, setLoadError] = useState("");
+
+  const editor = useEditor({
+    extensions: [StarterKit],
+    content: "",
+    autofocus: true,
+    onUpdate: ({ editor }) => {
+      setContent(editor.getHTML());
+      setError("");
+    },
+    editorProps: {
+      attributes: {
+        id: "content",
+        "aria-labelledby": "content-label",
+        class:
+          "min-h-48 px-4 py-3 text-sm text-stone-800 outline-none [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6",
+      },
+    },
+  });
   useEffect(() => {
-    if (!id) return
+    if (!editor) return;
+
+    editor.setEditable(!(submitting || deleting), false);
+  }, [editor, submitting, deleting]);
+
+  useEffect(() => {
+    if (!id) return;
     let isMounted = true;
     const fetchNote = async (): Promise<void> => {
       setLoading(true);
@@ -34,6 +60,10 @@ const NoteEditor = (): ReactElement => {
         if (isMounted) {
           setTitle(note.title);
           setContent(note.content);
+
+          editor?.commands.setContent(note.content || "", {
+            emitUpdate: false,
+          });
         }
       } catch (err) {
         if (isMounted) {
@@ -51,7 +81,7 @@ const NoteEditor = (): ReactElement => {
     return () => {
       isMounted = false;
     };
-  }, [id]);
+  }, [id, editor]);
 
   const handleSubmit = async (
     e: SubmitEvent<HTMLFormElement>,
@@ -103,6 +133,7 @@ const NoteEditor = (): ReactElement => {
       setDeleting(false);
     }
   };
+
   if (loading) {
     return <Loader />;
   }
@@ -183,7 +214,10 @@ const NoteEditor = (): ReactElement => {
                 id="title"
                 type="text"
                 value={title}
-                onChange={(e) => {setTitle(e.target.value); setError("")}}
+                onChange={(e) => {
+                  setTitle(e.target.value);
+                  setError("");
+                }}
                 placeholder="Enter note title"
                 maxLength={255}
                 required
@@ -193,20 +227,22 @@ const NoteEditor = (): ReactElement => {
             </div>
             <div>
               <label
+                id="content-label"
                 htmlFor="content"
                 className="mb-2 block text-sm font-medium text-stone-700"
               >
                 Content
               </label>
-              <textarea
-                id="content"
-                value={content}
-                onChange={(e) => {setContent(e.target.value); setError("")}}
-                placeholder="Start writing..."
-                rows={10}
-                readOnly={submitting || deleting}
-                className="w-full resize-y rounded-lg border border-stone-300 px-4 py-3 text-sm leading-6 text-stone-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
-              ></textarea>
+              <div className="rounded-lg border border-stone-300 bg-white transition focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-100">
+                <EditorToolbar
+                  editor={editor}
+                  disabled={submitting || deleting}
+                />
+                <EditorContent
+                  editor={editor}
+                  disabled={submitting || deleting}
+                />
+              </div>
             </div>
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-stone-100 pt-5">
               <div>
